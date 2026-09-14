@@ -1,6 +1,6 @@
 # Data 422 Team 1 Project
 
-## Everett Group 1:
+## WSU Everett Group 1:
 Julia Bogush, Mohammed Al Getany, Caelin Conner, Cory Kaldestad, and Eddy Kouthong
 
 ## Project Overview:
