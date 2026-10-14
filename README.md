@@ -7,7 +7,7 @@ Julia Bogush, Mohammed Al Getany, Caelin Conner, Cory Kaldestad, and Eddy Koutho
 
 We would like to analyze the increases in minimum wage in relation to the city budget and how that affects inflation in Seattle. 
 
-Minimum wage is known to be increasing in the Seattle area. But what about the budget? Thus, the important question is; are these increases hurting or improving the economy of Seattle? What are the effects right now? What about in the long run? And, how do these changes impact the individuals living/working in Seattle? 
+Minimum wage is known to be increasing in the Seattle area. But what about the budget? Thus, the important question is; are these increases hurting or improving the economy of Seattle? What are the effects right now? What about in the long run? And, how do these changes impact the individuals living/working in Seattle?
 
 ## Utilized Datasets:
 
