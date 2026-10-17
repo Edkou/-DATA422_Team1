@@ -1,0 +1,43 @@
+Department,N, Mean , Median , Std. Dev. , Min , Max 
+All Departments,14823, $56.61 , $55.06 , $21.18 , $21.51 , $186.65 
+Parks and Recreation Department,2237, $37.13 , $33.47 , $14.64 , $21.51 , $119.17 
+Seattle City Light,1844, $66.53 , $68.90 , $21.64 , $21.78 , $186.65 
+Seattle Police Department,1650, $68.75 , $76.09 , $19.38 , $22.48 , $153.70 
+Seattle Public Utilities,1607, $58.49 , $55.19 , $19.22 , $22.48 , $179.55 
+Seattle Department of Transportation,1225, $59.14 , $58.57 , $20.26 , $22.48 , $153.70 
+Seattle Fire Department,1151, $56.74 , $55.06 , $13.08 , $32.75 , $179.55 
+Human Services,722, $43.37 , $47.51 , $19.21 , $21.51 , $130.31 
+Seattle Public Library,654, $45.49 , $41.71 , $14.32 , $26.46 , $142.54 
+Seattle Center,613, $41.89 , $41.69 , $14.38 , $22.48 , $130.27 
+Information Technology,570, $75.98 , $76.57 , $12.51 , $22.48 , $160.45 
+Finance and Administrative Service,569, $58.29 , $55.56 , $18.30 , $22.48 , $145.04 
+Construction and Inspections,399, $65.38 , $64.30 , $15.25 , $22.48 , $110.06 
+Seattle Municipal Courts,226, $56.60 , $50.00 , $18.07 , $34.94 , $119.79 
+Law Department,207, $68.18 , $70.81 , $21.66 , $22.56 , $111.39 
+Community Safety and Communication Center,192, $53.87 , $49.88 , $14.00 , $37.67 , $125.78 
+Education and Early Learning,131, $59.59 , $56.23 , $16.64 , $24.87 , $122.25 
+Legislative Department,100, $63.07 , $62.13 , $18.69 , $22.56 , $102.97 
+Human Resources,89, $67.97 , $65.54 , $22.18 , $22.48 , $148.91 
+Neighborhoods,62, $61.12 , $60.00 , $12.86 , $39.18 , $113.96 
+Housing Office,60, $62.03 , $58.51 , $15.10 , $36.89 , $115.91 
+Office of Arts and Culture,58, $52.75 , $51.35 , $16.13 , $27.67 , $113.96 
+Sustainability and Environment,58, $62.46 , $65.54 , $17.93 , $22.56 , $110.35 
+Planning and Community Office,55, $64.41 , $67.34 , $15.06 , $22.56 , $114.87 
+Office of Economic Development and Special Events Office,52, $63.29 , $62.66 , $15.69 , $37.47 , $113.96 
+Mayor's Office,38, $83.32 , $82.00 , $22.45 , $22.48 , $130.93 
+Employees Retirement System,37, $68.77 , $64.25 , $26.51 , $27.67 , $153.70 
+Civil Rights Office,36, $62.52 , $60.30 , $16.83 , $22.56 , $108.72 
+City Budget Office,36, $77.36 , $74.06 , $11.79 , $48.31 , $116.07 
+Office of Labor Standards,31, $63.50 , $63.57 , $12.65 , $41.31 , $103.09 
+Office of the Inspector General for Public Safety,21, $64.08 , $60.93 , $14.47 , $43.12 , $117.46 
+Emergency Management Office,16, $67.91 , $66.31 , $11.76 , $38.25 , $95.13 
+Immigration and Refugee Affairs,13, $59.09 , $56.58 , $8.44 , $48.31 , $78.00 
+Ethics and Elections Commissions,12, $66.15 , $69.40 , $18.93 , $43.86 , $107.26 
+Civil Service Commissions,10, $68.30 , $64.25 , $16.89 , $51.24 , $110.35 
+Intergovernmental Relations,9, $79.91 , $80.56 , $11.36 , $55.19 , $93.43 
+Community Police Commission,8, $69.86 , $63.26 , $20.58 , $51.24 , $117.46 
+Office of the Employee Ombud,7, $63.61 , $58.50 , $17.85 , $46.43 , $101.19 
+City Auditor's Office,7, $76.82 , $70.80 , $13.27 , $60.75 , $94.81 
+Hearing Examiner,5, $69.74 , $65.54 , $32.83 , $38.25 , $112.16 
+Police Relief and Pension,4, $89.07 , $84.83 , $8.48 , $84.83 , $101.79 
+Economic and Revenue Forecasts,2, $74.45 , $74.45 , $18.82 , $61.14 , $87.76 
