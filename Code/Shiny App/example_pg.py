@@ -18,7 +18,8 @@ TAB_NAME = 'Annual Inflation'
 def load_page():
     #import inflation data
     inflation_annual = pd.read_csv('../../Data/Hist_Inflation_Annual.csv')
-        
+
+    #REMEMBER: This must be a unique name
     @render.plot(height=300)
     def plot_inflation():
         return (

@@ -12,11 +12,8 @@ from shiny.ui import navbar_options, page_navbar
 
 #load each page
 import pg1, pg2, pg3, pg4 #insert new pages here and below in pages
-
 pages = [pg1, pg2, pg3, pg4]
 
-# INSERT MORE PAGES HERE
-# Remember to also add the page to the page creation process below
 
 #install options
 ui.page_opts(
