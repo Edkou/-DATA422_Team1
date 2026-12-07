@@ -10,7 +10,7 @@ import seaborn as sns
 #shiny required
 from shiny.express import expressify, input, render, ui
 
-#general consts for each page.  Used by app.py when loading
+#Unique tab name for this tab
 TAB_NAME = 'Annual Inflation'
 
 # Called when the page is loaded
