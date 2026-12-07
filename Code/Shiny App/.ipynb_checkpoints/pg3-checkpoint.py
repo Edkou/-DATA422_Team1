@@ -5,10 +5,10 @@
 from shiny.express import expressify, input, render, ui
 
 #Unique tab name for this tab
-TAB_NAME = 'TAB NAME HERE'
+TAB_NAME = 'TAB 3 NAME HERE'
 
 # Called when the page is loaded
+# Note that this uses shiny express, not shiny core (legacy version of shiny)
 @expressify
 def load_page():
-    #page content goes here
-    #This page utilizes shiny express to create it's apps
+    pass
