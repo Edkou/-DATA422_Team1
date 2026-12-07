@@ -1,0 +1,66 @@
+Notes:
+    Goal: How Seattle Minimum wage increase relates to city budget and inflation
+        Clustering helps answer
+            which parts fo city government look alike in how much they spend
+            How much is labor spending
+            How fast does labor spending grow
+
+        K-Means:
+                Want a small number of clear groups of departments
+                Works well on a table with one row per department
+
+                5 clusters
+                    6 techncially has a higher silouhette score though, but 5 is easy to decribe
+
+            Summary:
+                Labor-heavy service departments have slowest real growth in labor spending
+                Utility and program-heavy departments had much larger budgets but only spent 20% on labor
+                Small oversight and executive offices paid most per hour on average
+                Civil Service Commissions, Office of the Employee Ombud and Office of the Inspector General for Public Safety had fastest growth, but from small budgets
+
+        PCA:
+            Generally seems smaller
+
+            Creates PCA that shows which departments are more different than others
+
+            Summary:
+                CPI inflation has a sudden growth
+                Expansion in total budget was more than that of inflation
+                PCA results:
+                    PCA component 1 relies heavily on total budget, max hourly rate, job count and mean budget
+
+            How it provides insights for our question:
+                Seattle CPI-U is growing faster than US CPI-U
+                    Also leads to increased budget allocations
+                    Individual wages depend heavily on job classification and department size
+                Raisng wages helps workers absorb immediate purchasing power shocks from inflation
+                    However, Budget and wage ceilings scale upward with CPI
+                        Indicates wage increases function as a coping mechanism rather than a solution
+                        Means there's a risk of a feedback loop
+
+            Components:
+                1 relies off of budget, max hourly rate, job count and mean budget
+                Component 2 mean hourly rate and -CPI
+            Problems:
+                CPI inflation has a sudden growth statement fails to specify where that "sudden" growth occurs
+                    Are we missing a graph?
+                    Found the problem.  It's better specified in "How it provided insights for our question"
+                I think there's a correllation != causation problem
+                    "Individual wages depended heavily on the job classification and department size"
+
+        Factor Analysis:
+            Notes:
+                LOVE that the ammounts are being convered to 2018 dollars.  Very nice
+
+            Refer to Quartimin factor loadings to make it easier to analyze
+
+            General thing is that Factor 1 corresponds to budget, employees and programs while factor 2 corresponds to labor share
+                Note that it's a very small dataset though so it may be wrong
+
+
+    General:
+        Lots of relation shown between Budget and spending of course
+
+        Refer a lot to influence generally by budget and employees (job count)
+
+        K-means helps us differentiate patterns between different departments and what differences make up those departments
