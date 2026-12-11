@@ -52,14 +52,13 @@ def filter_table(service, years, dollars):
     budget_label = "Budget ($)" if dollars == "nominal" else "Budget (2018 $)"
 
     out = df[["fiscal_year", "dept_std", "service", budget_col,
-              "labor_share", "median_wage", "positions", "forecast"]].copy()
+              "labor_share","forecast"]].copy()
     out[budget_col] = out[budget_col].round(0)
     return out.rename(columns={
         "fiscal_year": "Fiscal Year", "dept_std": "Department",
         "service": "Service Area", budget_col: budget_label,
         "labor_share": "Labor Share (%)",
-        "median_wage": "Median Hourly Wage (current)",
-        "positions": "Positions (current)", "forecast": "CPI Forecast?",
+        "forecast": "CPI Forecast?",
     })
 
 
@@ -88,6 +87,5 @@ def load_page():
                 filter_table(input.dt_service(), input.dt_years(), input.dt_dollars()),
                 filters=True, height="600px")
 
-        ui.p("Wage columns are a single current snapshot, so they repeat across years. "
-             "2026 uses a forecasted CPI. Blank wage cells = department not in wage data.",
+               ui.p("2026 uses a forecasted CPI.",
              style="font-size: 0.85em; color: gray;")
