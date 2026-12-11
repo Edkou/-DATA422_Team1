@@ -1,24 +1,25 @@
-# pg5.py - Interactive data table: department budgets, inflation & wages
+# pg5.py - Interactive data table: department budgets & inflation
 from pathlib import Path
 
 import pandas as pd
-from shiny.express import expressify, input, render, ui
+from shiny import reactive
+from shiny.express import expressify, render, ui
 
 TAB_NAME = "Data Table"
 
 # ---------------------------------------------------------------
 # 1. LOAD DATA (runs once when app.py imports this file)
-#    This file is in Code/Shiny App/, so go up two folders to the repo root
+#    Path is built from this file's location, so the app runs from any folder.
+#    This file is in Code/Shiny App/, so go up three levels to the repo root.
 # ---------------------------------------------------------------
-
-budget = pd.read_csv("../../Data/Budget_CPI_Analysis_Set_Cleaned.csv")
-wage = pd.read_csv("../../Data/Wage_Data_Cleaned.csv")
+DATA_DIR = Path(__file__).resolve().parent.parent.parent / "Data"
+budget = pd.read_csv(DATA_DIR / "Budget_CPI_Analysis_Set_Cleaned.csv")
 
 # ---------------------------------------------------------------
 # 2. BUILD THE DEPARTMENT-BY-YEAR SUMMARY
 # ---------------------------------------------------------------
 base_cpi = budget.loc[budget["fiscal_year"] == 2018, "seattle_cpi_u"].iloc[0]
-summary = (
+table_df = (
     budget
     .assign(
         real=budget["amount"] * base_cpi / budget["seattle_cpi_u"],
@@ -28,23 +29,26 @@ summary = (
     .agg(budget=("amount", "sum"), real=("real", "sum"),
          labor=("labor", "sum"), forecast=("cpi_is_forecast", "first"))
 )
-summary["labor_share"] = (summary["labor"] / summary["budget"] * 100).round(1)
-wages = (wage.groupby("dept_std")
-         .agg(median_wage=("hourly_rate", "median"),
-              positions=("hourly_rate", "size"))
-         .reset_index())
-table_df = summary.merge(wages, on="dept_std", how="left")
+table_df["labor_share"] = (table_df["labor"] / table_df["budget"] * 100).round(1)
 
 service_choices = ["All"] + sorted(table_df["service"].unique().tolist())
 min_year = int(table_df["fiscal_year"].min())
 max_year = int(table_df["fiscal_year"].max())
 
 
-def filter_table(service, years, dollars):
+def departments_for(service):
+    """Department list for the drill-down: all of them, or only those in one service area."""
+    df = table_df if service == "All" else table_df[table_df["service"] == service]
+    return sorted(df["dept_std"].unique().tolist())
+
+
+def filter_table(service, departments, years, dollars):
     """Filter and format table_df based on the widget values."""
     df = table_df
     if service != "All":
         df = df[df["service"] == service]
+    if departments:  # empty selection = show all departments
+        df = df[df["dept_std"].isin(departments)]
     start, end = years
     df = df[(df["fiscal_year"] >= start) & (df["fiscal_year"] <= end)]
 
@@ -52,7 +56,7 @@ def filter_table(service, years, dollars):
     budget_label = "Budget ($)" if dollars == "nominal" else "Budget (2018 $)"
 
     out = df[["fiscal_year", "dept_std", "service", budget_col,
-              "labor_share","forecast"]].copy()
+              "labor_share", "forecast"]].copy()
     out[budget_col] = out[budget_col].round(0)
     return out.rename(columns={
         "fiscal_year": "Fiscal Year", "dept_std": "Department",
@@ -67,14 +71,17 @@ def filter_table(service, years, dollars):
 # ---------------------------------------------------------------
 @expressify   # needed so the widgets/table in this function show up on the page
 def load_page():
-      from shiny.express import input
+    # Import input here so each visitor gets their own session's inputs
+    from shiny.express import input
 
-          # Hide the filter boxes above Fiscal Year (the year slider does that job)
-      ui.tags.style("#dt_table tr.filters th:first-child > * { display: none !important; }")  
-    
-      with ui.layout_sidebar():
+    with ui.layout_sidebar():
         with ui.sidebar():
             ui.input_select("dt_service", "Service area:", choices=service_choices)
+            ui.input_selectize(
+                "dt_depts", "Department(s):",
+                choices=departments_for("All"), multiple=True,
+                options={"placeholder": "All (type to search)"},
+            )
             ui.input_slider("dt_years", "Fiscal years:", min=min_year, max=max_year,
                             value=[min_year, max_year], sep="")
             ui.input_radio_buttons("dt_dollars", "Show budget in:", choices={
@@ -85,12 +92,22 @@ def load_page():
             def dt_download():
                 yield dt_table.data_view().to_csv(index=False)
 
+        # Drill-down: when the service area changes, narrow the department list
+        @reactive.effect
+        @reactive.event(input.dt_service)
+        def _update_departments():
+            options = departments_for(input.dt_service())
+            with reactive.isolate():
+                keep = [d for d in input.dt_depts() if d in options]
+            ui.update_selectize("dt_depts", choices=options, selected=keep)
+
         @render.data_frame
         def dt_table():
-            # Re-runs automatically whenever one of the 3 widgets changes
+            # Re-runs automatically whenever one of the 4 widgets changes
             return render.DataGrid(
-                filter_table(input.dt_service(), input.dt_years(), input.dt_dollars()),
-                filters=True, height="600px")
+                filter_table(input.dt_service(), input.dt_depts(),
+                             input.dt_years(), input.dt_dollars()),
+                height="600px")
 
         ui.p("2026 uses a forecasted CPI.",
              style="font-size: 0.85em; color: gray;")
