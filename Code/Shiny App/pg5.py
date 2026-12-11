@@ -68,7 +68,10 @@ def filter_table(service, years, dollars):
 @expressify   # needed so the widgets/table in this function show up on the page
 def load_page():
       from shiny.express import input
-      
+
+          # Hide the filter boxes above Fiscal Year (the year slider does that job)
+      ui.tags.style("#dt_table tr.filters th:first-child > * { display: none !important; }")  
+    
       with ui.layout_sidebar():
         with ui.sidebar():
             ui.input_select("dt_service", "Service area:", choices=service_choices)
