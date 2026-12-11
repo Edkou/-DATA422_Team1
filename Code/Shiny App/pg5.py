@@ -89,5 +89,5 @@ def load_page():
                 filter_table(input.dt_service(), input.dt_years(), input.dt_dollars()),
                 filters=True, height="600px")
 
-               ui.p("2026 uses a forecasted CPI.",
+        ui.p("2026 uses a forecasted CPI.",
              style="font-size: 0.85em; color: gray;")
