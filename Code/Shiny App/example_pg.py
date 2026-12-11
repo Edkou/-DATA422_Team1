@@ -16,6 +16,8 @@ TAB_NAME = 'Annual Inflation'
 # Called when the page is loaded
 @expressify
 def load_page():
+    from shiny.express import input
+    
     #import inflation data
     inflation_annual = pd.read_csv('../../Data/Hist_Inflation_Annual.csv')
 

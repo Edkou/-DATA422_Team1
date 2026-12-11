@@ -6,7 +6,7 @@ Each page (or tab) is called pg\[X] where X is the number used for that page.  T
 
 If you wish to add a new page, copy and rename example_pg and simply import it to the top of app.py as a page you want on the final project
 
-To run the app, you can either run 'run.bat', or you can copy and paste the code inside to your terminal
+To run the app, you can either run './run.bat', or you can copy and paste the code inside your terminal
 
 ## Additional References:
 - (the Shiny website)[https://shiny.posit.co/py/]
