@@ -42,7 +42,7 @@ def departments_for(service):
     return sorted(df["dept_std"].unique().tolist())
 
 
-def filter_table(service, departments, years, dollars):
+def filter_table(service, departments, years, labor_range, dollars):
     """Filter and format table_df based on the widget values."""
     df = table_df
     if service != "All":
@@ -51,6 +51,9 @@ def filter_table(service, departments, years, dollars):
         df = df[df["dept_std"].isin(departments)]
     start, end = years
     df = df[(df["fiscal_year"] >= start) & (df["fiscal_year"] <= end)]
+    low, high = labor_range
+    if (low, high) != (0, 100):  # full range = no filter, so rows with no labor share stay
+        df = df[df["labor_share"].between(low, high)]
 
     budget_col = "budget" if dollars == "nominal" else "real"
     budget_label = "Budget ($)" if dollars == "nominal" else "Budget (2018 $)"
@@ -84,6 +87,8 @@ def load_page():
             )
             ui.input_slider("dt_years", "Fiscal years:", min=min_year, max=max_year,
                             value=[min_year, max_year], sep="")
+            ui.input_slider("dt_labor", "Labor share (%):", min=0, max=100,
+                            value=[0, 100], step=5, post="%")
             ui.input_radio_buttons("dt_dollars", "Show budget in:", choices={
                 "nominal": "Nominal dollars",
                 "real": "2018 dollars (inflation-adjusted)"})
@@ -103,10 +108,10 @@ def load_page():
 
         @render.data_frame
         def dt_table():
-            # Re-runs automatically whenever one of the 4 widgets changes
+            # Re-runs automatically whenever one of the 5 widgets changes
             return render.DataGrid(
                 filter_table(input.dt_service(), input.dt_depts(),
-                             input.dt_years(), input.dt_dollars()),
+                             input.dt_years(), input.dt_labor(), input.dt_dollars()),
                 height="600px")
 
         ui.p("2026 uses a forecasted CPI.",
