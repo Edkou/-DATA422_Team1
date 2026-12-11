@@ -10,8 +10,8 @@ from functools import partial
 from shiny.express import input, render, ui
 from shiny.ui import navbar_options, page_navbar
 
-import pg1, pg2, pg3, pg4, pg5 #insert new pages here and below in pages
-pages = [pg1, pg2, pg3, pg4, pg5]
+import example_pg, pg5 #insert new pages here and below in pages
+pages = [example_pg, pg5]
 
 
 #install options

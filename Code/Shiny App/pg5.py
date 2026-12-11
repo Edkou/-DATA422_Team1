@@ -10,9 +10,9 @@ TAB_NAME = "Data Table"
 # 1. LOAD DATA (runs once when app.py imports this file)
 #    This file is in Code/Shiny App/, so go up two folders to the repo root
 # ---------------------------------------------------------------
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / "Data"
-budget = pd.read_csv(DATA_DIR / "Budget_CPI_Analysis_Set_Cleaned.csv")
-wage = pd.read_csv(DATA_DIR / "Wage_Data_Cleaned.csv")
+
+budget = pd.read_csv("../../Data/Budget_CPI_Analysis_Set_Cleaned.csv")
+wage = pd.read_csv("../../Data/Wage_Data_Cleaned.csv")
 
 # ---------------------------------------------------------------
 # 2. BUILD THE DEPARTMENT-BY-YEAR SUMMARY
@@ -67,6 +67,8 @@ def filter_table(service, years, dollars):
 # ---------------------------------------------------------------
 @expressify   # needed so the widgets/table in this function show up on the page
 def load_page():
+      from shiny.express import input
+      
       with ui.layout_sidebar():
         with ui.sidebar():
             ui.input_select("dt_service", "Service area:", choices=service_choices)
