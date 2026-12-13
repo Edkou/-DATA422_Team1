@@ -14,8 +14,8 @@ from shiny.ui import navbar_options, page_navbar
 
 import shared  # shared data and filters (Eddy)
 
-import overview_pg, viz_pg, pg5 #insert new pages here and below in pages
-pages = [overview_pg, viz_pg, pg5]
+import overview_pg, viz_pg, pg5, model_pg #insert new pages here and below in pages
+pages = [overview_pg, viz_pg, pg5, model_pg]
 
 # ---- Eddy: the five reactive widgets (one sidebar shared by every page) ----
 filters = core_ui.sidebar(
