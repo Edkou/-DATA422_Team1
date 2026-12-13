@@ -50,10 +50,10 @@ def load_page():
              "increased and comparing that to the budget data. This leads to the big picture "
              "question:")
 
-        ui.p("Is the approach of increasing wages to fight back against inflation helping?",
+        ui.p("\tIs the approach of increasing wages to fight back against inflation helping?",
              class_="ov-question")
 
-        ui.p("Follow Up Questions:")
+        ui.h2("Follow Up Questions:")
         with ui.div(class_="ov-followups"):
             ui.p("In the long-run what will be the effects of this method?")
             ui.p("Is the budget increasing at the same rate?")
@@ -65,20 +65,20 @@ def load_page():
         ui.p("This project is focused solely on the area of Seattle with data on Seattle "
              "wages and budget. All datasets were found on websites available for public usage.")
 
-        ui.p("Dataset #1:")
+        ui.h3(ui.p("Dataset #1:"))
         ui.p("The first dataset is Seattle’s Operating Budget. Contains entries from 2018 "
              "to 2028, with a total 51,799 rows and 9 columns. Each column is a feature of the "
              "entry, which includes; fiscal year, department, program, fund, and expense "
              "description.")
         dataset_link("https://data.seattle.gov/City-Administration/City-of-Seattle-Operating-Budget/8u2j-imqx/about_data")
 
-        ui.p("Dataset #2:")
+        ui.h3(ui.p("Dataset #2:"))
         ui.p("This is Seattle's Wage data. Contains 14,820 entries and 5 columns as a single "
              "snapshot, meaning there is no date provided. Each entry is an employee, their "
              "department of employment, and wage. (Employee names will not be shared).")
         dataset_link("https://data.seattle.gov/City-Administration/City-of-Seattle-Wage-Data/2khk-5ukd/about_data")
 
-        ui.p("Dataset #3:")
+        ui.h3(ui.p("Dataset #3:"))
         ui.p("This dataset comes from the Seattle Office of Economic and Revenue Forecasts "
              "(U.S. BLS CPI data). It contains four sheets (annual, monthly, quarterly "
              "forecast, and yearly forecast). It contained the percentage of change for the "
