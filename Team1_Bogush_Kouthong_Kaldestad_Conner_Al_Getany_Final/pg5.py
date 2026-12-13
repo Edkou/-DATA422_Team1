@@ -97,28 +97,28 @@ def load_page():
         # ---------------- Sidebar: the widgets ----------------
         with ui.sidebar(width=290):
             ui.input_select("dt_service", "Service area:", choices=service_choices)
-            ui.input_selectize(
-                "dt_depts",
-                info("Department(s):", "Pick one or more departments. The list narrows "
-                                       "to the service area chosen above. Leave empty for all."),
-                choices=departments_for("All"), multiple=True,
-                options={"placeholder": "All (type to search)"},
-            )
-            ui.input_slider("dt_years", "Fiscal years:", min=min_year, max=max_year,
-                            value=[min_year, max_year], sep="")
+            #ui.input_selectize(
+            #    "dt_depts",
+            #    info("Department(s):", "Pick one or more departments. The list narrows "
+            #                           "to the service area chosen above. Leave empty for all."),
+            #    choices=departments_for("All"), multiple=True,
+            #    options={"placeholder": "All (type to search)"},
+            #)
+            #ui.input_slider("dt_years", "Fiscal years:", min=min_year, max=max_year,
+            #                value=[min_year, max_year], sep="")
             ui.input_slider(
                 "dt_labor",
                 info("Labor share (%):", "Share of a department's budget that goes to "
                                          "labor (salaries and benefits)."),
                 min=0, max=100, value=[0, 100], step=5, post="%",
             )
-            ui.input_radio_buttons(
-                "dt_dollars",
-                info("Show budget in:", "2018 dollars adjust every year's budget for "
-                                        "Seattle inflation (CPI-U), so years can be compared fairly."),
-                choices={"nominal": "Nominal dollars",
-                         "real": "2018 dollars (inflation-adjusted)"},
-            )
+            #ui.input_radio_buttons(
+            #    "dt_dollars",
+            #    info("Show budget in:", "2018 dollars adjust every year's budget for "
+            #                            "Seattle inflation (CPI-U), so years can be compared fairly."),
+            #    choices={"nominal": "Nominal dollars",
+            #             "real": "2018 dollars (inflation-adjusted)"},
+            #)
             ui.input_action_button("dt_reset", "Reset filters", class_="btn-outline-secondary")
 
             @render.download_button(label="Download CSV", filename="seattle_budget_snapshot.csv")
@@ -146,10 +146,10 @@ def load_page():
         @reactive.event(input.dt_reset)
         def _reset_filters():
             ui.update_select("dt_service", selected="All")
-            ui.update_selectize("dt_depts", choices=departments_for("All"), selected=[])
-            ui.update_slider("dt_years", value=[min_year, max_year])
+            #ui.update_selectize("dt_depts", choices=departments_for("All"), selected=[])
+            #ui.update_slider("dt_years", value=[min_year, max_year])
             ui.update_slider("dt_labor", value=[0, 100])
-            ui.update_radio_buttons("dt_dollars", selected="nominal")
+            #ui.update_radio_buttons("dt_dollars", selected="nominal")
 
         # ---------------- Main panel ----------------
         ui.h4("Seattle Department Budgets, 2018–2026")
