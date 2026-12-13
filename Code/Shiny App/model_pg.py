@@ -16,7 +16,7 @@ TAB_NAME = "Models"
 # ---------------------------------------------------------------
 # 1. LOAD DATA AND BUILD THE DEPARTMENT-LEVEL SUMMARY
 # ---------------------------------------------------------------
-DATA_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(__file__).resolve().parent.parent.parent / "Data"
 budget = pd.read_csv(DATA_DIR / "Budget_CPI_Analysis_Set_Cleaned.csv")
 
 
