@@ -129,8 +129,8 @@ def load_page():
         @reactive.calc
         def dt_rows():
             # Re-runs whenever one of the filter widgets changes
-            return filter_rows(input.dt_service(), input.dt_depts(),
-                               input.dt_years(), input.dt_labor())
+            return filter_rows(input.dt_service(), input.filter_dept(),
+                               input.filter_years(), input.dt_labor())
 
         # Drill-down: when the service area changes, narrow the department list
         @reactive.effect
@@ -138,8 +138,8 @@ def load_page():
         def _update_departments():
             options = departments_for(input.dt_service())
             with reactive.isolate():
-                keep = [d for d in input.dt_depts() if d in options]
-            ui.update_selectize("dt_depts", choices=options, selected=keep)
+                keep = [d for d in input.filter_dept() if d in options]
+            ui.update_selectize("filter_dept", choices=options, selected=keep)
 
         # Reset button: put every widget back to its starting value
         @reactive.effect
@@ -152,7 +152,7 @@ def load_page():
             #ui.update_radio_buttons("dt_dollars", selected="nominal")
 
         # ---------------- Main panel ----------------
-        ui.h4("Seattle Department Budgets, 2018–2026")
+        ui.h4("Seattle Department Budgets")
         ui.p("Each row is one department in a given fiscal year. Filters on the left can be applied, and the summary cards and table will update."
              "Column headers are clickable for sorting.",
              class_="text-muted")
@@ -161,13 +161,13 @@ def load_page():
             with ui.value_box(theme="primary"):
                 @render.text
                 def vb_total_label():
-                    return ("Total budget" if input.dt_dollars() == "nominal"
+                    return ("Total budget" if input.filter_dollars() == "Nominal"
                             else "Total budget (2018 $)")
 
                 @render.text
                 def vb_total():
                     df = dt_rows()
-                    col = "budget" if input.dt_dollars() == "nominal" else "real"
+                    col = "budget" if input.filter_dollars() == "Nominal" else "real"
                     return money(df[col].sum())
 
                 "Summed over the selected years"
@@ -196,7 +196,7 @@ def load_page():
 
         @render.data_frame
         def dt_table():
-            return render.DataGrid(format_table(dt_rows(), input.dt_dollars()),
+            return render.DataGrid(format_table(dt_rows(), input.filter_dollars()),
                                    height="520px")
 
         ui.p("Budget figures in millions of dollars. 2026 uses a forecasted CPI, "
