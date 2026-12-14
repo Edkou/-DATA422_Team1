@@ -6,6 +6,8 @@ from shiny import reactive
 from shiny import ui as core_ui   # core version of ui.tooltip, used for widget labels
 from shiny.express import expressify, render, ui
 
+import shared
+
 TAB_NAME = "Data Table"
 
 # ---------------------------------------------------------------
@@ -48,8 +50,8 @@ def filter_rows(service, departments, years, labor_range):
     df = table_df
     if service != "All":
         df = df[df["service"] == service]
-    if departments:  # empty selection = show all departments
-        df = df[df["dept_std"].isin([departments])] #IN CASE OF CHANGE TO SELECTIZE: REMOVE SQUARE BRACKETS AROUND DEPARTMENTS TO WORK WITH LISTS
+    if departments == shared.ALL_DEPTS:  # empty selection = show all departments
+        df = df[df["dept_std"].isin(shared.dept_names)] #IN CASE OF CHANGE TO SELECTIZE: REMOVE SQUARE BRACKETS AROUND DEPARTMENTS TO WORK WITH LISTS
     start, end = years
     df = df[(df["fiscal_year"] >= start) & (df["fiscal_year"] <= end)]
     low, high = labor_range
