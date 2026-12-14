@@ -24,8 +24,11 @@ filters = core_ui.sidebar(
     core_ui.input_slider("filter_years", "Fiscal years", min=shared.first_year, max=shared.last_year,
                          value=(shared.first_year, shared.last_year), step=1, sep=""),
     # Widget 2: department
-    core_ui.input_selectize("filter_dept", "Department", choices=[shared.ALL_DEPTS] + shared.dept_names, #multiple=True,
-                         selected=shared.ALL_DEPTS),
+    core_ui.input_selectize("filter_dept", "Department", choices=[shared.ALL_DEPTS] + list(shared.dept_names), #multiple=True,
+                         selected=shared.ALL_DEPTS,
+                        options={
+                            'hideSelected':False
+                        }),
     # Widget 3: spending type
     core_ui.input_radio_buttons("filter_spend", "Spending type", choices=["Labor", "Non-Labor", "Both"], selected="Both"),
     # Widget 4: real or nominal dollars

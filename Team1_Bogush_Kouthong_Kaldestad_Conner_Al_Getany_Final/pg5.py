@@ -139,7 +139,7 @@ def load_page():
             options = departments_for(input.dt_service())
             with reactive.isolate():
                 keep = [d for d in input.filter_dept() if d in options]
-            ui.update_selectize("filter_dept", choices=options, selected=keep)
+            #ui.update_selectize("filter_dept", choices=options, selected=keep)
 
         # Reset button: put every widget back to its starting value
         @reactive.effect
