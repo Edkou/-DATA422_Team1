@@ -49,7 +49,7 @@ def filter_rows(service, departments, years, labor_range):
     if service != "All":
         df = df[df["service"] == service]
     if departments:  # empty selection = show all departments
-        df = df[df["dept_std"].isin([departments])]
+        df = df[df["dept_std"].isin([departments])] #IN CASE OF CHANGE TO SELECTIZE: REMOVE SQUARE BRACKETS AROUND DEPARTMENTS TO WORK WITH LISTS
     start, end = years
     df = df[(df["fiscal_year"] >= start) & (df["fiscal_year"] <= end)]
     low, high = labor_range
